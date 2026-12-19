@@ -1,0 +1,18 @@
+/* 录制中的浮动条 */
+html, body { background: transparent !important; }
+body { padding: 4px; }
+svg { width: 16px; height: 16px; flex: none; }
+.pill { -webkit-app-region: drag; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 6px; border-radius: 22px; background: var(--panel); border: 1px solid var(--border); user-select: none; }
+.pill button { -webkit-app-region: no-drag; }
+.grip { color: var(--muted); display: flex; margin-right: -4px; }
+.grip svg { width: 14px; height: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); flex: none; animation: blink 1.4s ease-in-out infinite; }
+body.paused .dot { animation: none; background: var(--muted); }
+@keyframes blink { 50% { opacity: .3; } }
+.time { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 46px; }
+.what { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ib { width: 32px; height: 32px; border-radius: 16px; border: 0; background: var(--active); color: var(--text); display: grid; place-items: center; padding: 0; }
+.ib:hover { filter: brightness(.96); }
+.stop { height: 32px; border-radius: 16px; border: 0; padding: 0 14px 0 11px; background: var(--danger); color: #fff; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.stop:hover { filter: brightness(1.08); }
+.stop svg { width: 13px; height: 13px; fill: currentColor; }

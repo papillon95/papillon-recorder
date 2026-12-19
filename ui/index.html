@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>录屏</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top">
+  <img src="icon.png" alt=""><b>录屏</b><span class="muted">录屏幕、录窗口、录开会声音 · 文件只存在这台电脑上</span>
+</header>
+
+<main>
+  <div class="left">
+    <!-- 准备录 -->
+    <section id="home">
+      <div class="modes">
+        <button class="mode" data-mode="screen"><span class="mi" data-i="screen"></span><span><b>录屏幕</b><small>整个屏幕或某个窗口</small></span></button>
+        <button class="mode" data-mode="audio"><span class="mi" data-i="mic"></span><span><b>只录声音</b><small>开会、上课、采访录音</small></span></button>
+      </div>
+
+      <div class="mid">
+        <div class="card warn" id="permCard" hidden>
+          <div class="wi" data-i="lock"></div>
+          <div class="wt">
+            <h3>需要先打开「屏幕录制」权限</h3>
+            <p>Mac 要你同意后才能录屏幕。点「打开系统设置」，在「屏幕与系统录音」里找到「录屏」，把开关打开，然后重新打开录屏。</p>
+            <div class="row"><button class="btn" id="permOpen">打开系统设置</button><button class="btn ghost" id="permRelaunch">已打开，重新打开录屏</button></div>
+          </div>
+        </div>
+
+        <div class="card" id="srcCard">
+          <div class="row"><h3>录哪里</h3><span class="muted" id="srcTip">点一下选中</span><span class="sp"></span><button class="btn ghost sm" id="refresh"><span data-i="refresh"></span>刷新</button></div>
+          <div class="srcs" id="srcs"></div>
+        </div>
+
+        <div class="card aud" id="audCard" hidden>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>只录声音，不录画面</h3>
+          <p class="muted">适合开会、上课、采访。文件小，手机上也能直接播放。</p>
+        </div>
+      </div>
+
+      <div class="card gocard">
+        <div class="opts">
+          <div class="opt">
+            <span class="oi" data-i="mic"></span>
+            <span class="ot"><b>麦克风</b><small id="micTip">录你说话的声音</small><select id="micSel" title="用哪个麦克风" hidden></select></span>
+            <label class="sw" title="录不录麦克风"><input type="checkbox" id="mic"><i></i></label>
+          </div>
+          <div class="opt" id="sysRow">
+            <span class="oi" data-i="speaker"></span>
+            <span class="ot"><b>电脑声音</b><small id="sysTip">视频、会议里别人说话的声音</small></span>
+            <label class="sw" title="录不录电脑里播放的声音"><input type="checkbox" id="sys"><i></i></label>
+          </div>
+        </div>
+        <div class="go">
+          <button class="btn big recbtn" id="start"><i class="dot"></i><span id="startLabel">开始录制</span></button>
+          <p class="muted" id="goTip"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 录好了 / 看某个录好的文件 -->
+    <section id="done" hidden>
+      <div class="row"><button class="btn ghost sm" id="back"><span data-i="back"></span>再录一段</button><span class="sp"></span><span class="ok" id="doneOk"><span data-i="check"></span>录好了，已经存好</span></div>
+      <div class="card detail">
+        <div class="pv" id="pv"></div>
+        <div class="nmrow">
+          <input class="search" id="nm" spellcheck="false" title="改名字后按回车，或点「重命名」"><span class="ext" id="ext"></span>
+          <button class="btn ghost" id="rename">重命名</button>
+        </div>
+        <p class="muted meta" id="meta"></p>
+        <div class="row acts">
+          <button class="btn" id="play"><span data-i="play"></span>播放</button>
+          <button class="btn ghost" id="showIt"><span data-i="folder"></span><span id="showLabel">在文件夹中显示</span></button>
+          <span class="sp"></span>
+          <button class="btn ghost del" id="delIt"><span data-i="trash"></span><span id="delLabel">删除</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="card side">
+    <h3>最近录的</h3>
+    <div id="hist" class="hist"></div>
+  </aside>
+</main>
+
+<footer class="bottom">
+  <span class="muted">保存到：</span><span id="outDir" class="path"></span>
+  <button class="link" id="chOut">更改</button><button class="link" id="openOut">打开文件夹</button>
+  <span class="sp"></span>
+  <span class="muted" id="ver"></span>
+</footer>
+
+<div class="cd" id="cd" hidden>
+  <div class="cdn" id="cdNum">3</div>
+  <p id="cdTip">马上开始录</p>
+  <button class="btn ghost" id="cdCancel">取消</button>
+</div>
+<div class="toasts" id="toasts"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "name": "papillon-recorder",
+  "productName": "录屏",
+  "version": "0.1.0",
+  "description": "录屏：录整个屏幕或某个窗口，也能只录开会的声音；文件只存在这台电脑上",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/fetch-font.mjs && electron .",
+    "test": "node --test test/*.cjs",
+    "dist:mac": "bash scripts/mac-dmg.sh",
+    "dist:win": "node scripts/fetch-font.mjs && electron-builder --win"
+  },
+  "build": {
+    "appId": "site.richbrian.recorder",
+    "productName": "录屏",
+    "copyright": "Copyright © 2026 richbrian.site",
+    "artifactName": "Recorder-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "ui/**/*",
+      "build/tray-rec*.png",
+      "build/icon.png",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "category": "public.app-category.video",
+      "identity": null,
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "录屏要用麦克风录下你说话的声音",
+        "NSCameraUsageDescription": "录屏不会使用摄像头",
+        "NSScreenCaptureUsageDescription": "录屏要录下你选的屏幕或窗口"
+      }
+    },
+    "dmg": {
+      "title": "录屏 ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signtoolOptions": {
+        "sign": "./scripts/win-sign.js"
+      },
+      "icon": "build/icon-win.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "录屏"
+    },
+    "afterPack": "./scripts/after-pack.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "richbrian.site"
+}
